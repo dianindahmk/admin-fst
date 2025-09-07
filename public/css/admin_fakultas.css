@@ -1,0 +1,525 @@
+.main-content {
+    max-width: 1100px;
+    margin: 40px auto 0 auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px #eee;
+    padding: 36px 32px 32px 32px;
+}
+.welcome {
+    text-align: center;
+    margin-bottom: 24px;
+}
+.quick-stats {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+.stat-card {
+    background: #f5f5f5;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #eee;
+    padding: 24px 32px;
+    min-width: 180px;
+    text-align: center;
+}
+.stat-icon {
+    font-size: 2.2em;
+    margin-bottom: 8px;
+}
+.stat-label {
+    font-size: 1.1em;
+    color: #616161;
+    margin-bottom: 6px;
+}
+.stat-value {
+    font-size: 2em;
+    font-weight: 700;
+    color: #c62828;
+}
+.today-row {
+    text-align: right;
+    font-size: 1.1em;
+    color: #616161;
+    margin-bottom: 18px;
+    margin-right: 12px;
+}
+.status-section {
+    margin-top: 24px;
+}
+.status-section h4 {
+    font-size: 1.15em;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #c62828;
+}
+.status-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+}
+.status-table th,
+.status-table td {
+    border: 1px solid #bdbdbd;
+    padding: 8px 12px;
+    text-align: center;
+}
+.status-table th {
+    background: #f5f5f5;
+}
+.status-table th:last-child,
+.status-table td:last-child {
+    min-width: 180px;
+}
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.95em;
+    font-weight: 600;
+}
+.badge-menunggu {
+    background: #fff3e0;
+    color: #f57c00;
+}
+.btn-aksi {
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 5px 14px;
+    cursor: pointer;
+    font-size: 1em;
+    text-decoration: none;
+    margin: 0 2px;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-weight: 700;
+    margin: 2px 4px 2px 0;
+    display: inline-block;
+}
+.btn-aksi:hover {
+    background: #1565c0;
+}
+
+.modal-anggaran {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(33, 33, 33, 0.18);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-content {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px #c6282822;
+    min-width: 340px;
+    max-width: 95vw;
+    padding: 28px 24px 18px 24px;
+}
+.modal-header {
+    font-size: 1.25em;
+    font-weight: 700;
+    color: #c62828;
+    margin-bottom: 18px;
+    text-align: center;
+}
+.modal-anggaran select,
+.modal-anggaran input[type="text"] {
+    box-sizing: border-box; 
+    width: 100%;
+    padding: 8px 16px;
+    border: 1.5px solid #c62828;
+    border-radius: 6px;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 1em;
+    margin-bottom: 14px;
+}
+
+.status-table td .aksi-btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+.dropdown-toggle {
+    color: #fff !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    font-size: 1.1em !important;
+    font-family: "Montserrat", Arial, sans-serif !important;
+    padding: 8px 18px !important;
+    border-radius: 4px !important;
+    transition: background 0.2s !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+    display: inline-block !important;
+    line-height: 1.6 !important;
+    box-sizing: border-box !important;
+}
+.dropdown-toggle.active,
+.dropdown-toggle:hover,
+.navbar-dropdown:hover .dropdown-toggle {
+    background: #b71c1c !important; 
+    color: #fff !important;
+    border-radius: 7px !important;
+}
+.navbar-dropdown {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+}
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background: #fff;
+    min-width: 210px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    z-index: 10;
+    border-radius: 7px;
+    margin-top: 4px;
+    left: 0;
+}
+.navbar-dropdown:hover .dropdown-menu,
+.navbar-dropdown:focus-within .dropdown-menu {
+    display: block;
+}
+.dropdown-menu a {
+    display: block;
+    padding: 12px 18px;
+    color: #c62828;
+    text-decoration: none;
+    font-weight: 500;
+    font-family: "Montserrat", Arial, sans-serif;
+}
+.dropdown-menu a:hover {
+    background: #f5f5f5;
+}
+.form-upload-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-upload-center form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-upload-center form > div {
+    width: 100%;
+}
+
+.form-upload-center .btn-aksi {
+    min-width: 140px;
+    font-size: 1.08em;
+}
+
+input[type="number"], select {
+    height: 44px;
+    font-size: 1.08em;
+    box-sizing: border-box;
+}
+
+.navbar-dropdown .dropdown-menu {
+    display: none;
+    position: absolute;
+    background: #fff;
+    min-width: 180px;
+    box-shadow: 0 2px 8px #ddd;
+    z-index: 10;
+    margin-top: 8px;
+    border-radius: 6px;
+    padding: 8px 0;
+}
+
+.navbar-dropdown.show .dropdown-menu {
+    display: block;
+}
+
+.navbar-dropdown .dropdown-menu a {
+    display: block;
+    color: #c62828;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar-dropdown .dropdown-menu a:hover {
+    background: #ffeaea;
+}
+
+.surat-box {
+    font-family: 'Bookman Old Style', Bookman, serif !important;
+    font-size: 11pt !important;
+    background: #fff;
+    color: #000;
+    width: 100%;
+    min-height: 29.7cm;
+    padding: 1cm 2.5cm 1cm 3cm;
+    box-shadow: 0 2px 12px #eee;
+    text-align: justify;
+    border: 1.5px solid #bdbdbd;
+    border-radius: 8px;
+    margin-bottom: 32px;
+}
+.kop {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5cm;
+}
+.kop img {
+    width: 2cm;
+    height: auto;
+    margin: 0;
+}
+.kop .kop-kanan {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+}
+.kop .yayasan,
+.kop .title-ubhi,
+.kop .title-fst,
+.kop .alamat,
+.kop .kontak {
+    font-family: 'Bookman Old Style', Bookman, serif;
+}
+.kop .yayasan {
+    font-size: 8.5pt;
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: 0;
+}
+.kop .title-ubhi {
+    font-size: 20pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 0;
+}
+.kop .title-fst {
+    font-size: 17pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-top: 0;
+    margin-bottom: 2px;
+}
+.kop .alamat {
+    font-size: 7.5pt;
+    margin-bottom: 2px;
+    line-height: 1.2;
+    font-weight: normal;
+}
+.kop .kontak {
+    white-space: nowrap;
+    font-size: 7.5pt;
+    margin-bottom: 2px;
+    line-height: 1.2;
+    font-weight: normal;
+}
+.line {
+    border-bottom: 2.5px solid #000;
+    margin: 0.2cm 0 0.5cm 0;
+    width: 100%;
+}
+.signature {
+    width: 100%;
+    margin-top: 2.2cm;
+    text-align: right;
+    font-size: 11pt;
+    font-family: 'Bookman Old Style', Bookman, serif;
+}
+.signature .dekan {
+    font-weight: normal;
+}
+.signature .nama-dekan {
+    font-weight: bold;
+    font-size: 11pt;
+    font-family: 'Bookman Old Style', Bookman, serif;
+    text-decoration: underline;
+}
+.ttd {
+    height: 2.5cm;
+}
+.mahasiswa-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11pt;
+    font-family: 'Bookman Old Style', Bookman, serif;
+    margin: 0.2cm 0 0.2cm 0;
+}
+.mahasiswa-table th, .mahasiswa-table td {
+    border: 1px solid #222;
+    padding: 6px 10px;
+    font-weight: normal;
+}
+.mahasiswa-table th {
+    background: #c62828;
+    color: #fff;
+    font-weight: normal;
+    text-align: center;
+}
+.td-aksi {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.detail-box {
+    max-width: 520px;
+    margin: 36px auto 24px auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    padding: 32px 32px 24px 32px;
+    font-size: 1.08em;
+}
+.detail-title {
+    font-size: 1.3em;
+    font-weight: bold;
+    margin-bottom: 18px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 22px;
+}
+.detail-table td {
+    padding: 6px 0;
+    vertical-align: top;
+}
+.detail-label {
+    width: 140px;
+    color: #444;
+    font-weight: 500;
+}
+.anggaran-list {
+    margin: 0 0 0 0;
+    padding: 0;
+    list-style: none;
+}
+.anggaran-list li {
+    margin: 0 0 0 0;
+    padding: 0;
+}
+.aksi-btn-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 18px;
+}
+.btn-aksi {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+    transition: background 0.2s;
+}
+.btn-setujui { background: #388e3c; }
+.btn-tolak { background: #c62828; }
+.btn-revisi { background: #f9a825; color: #222; }
+.btn-aksi:hover { opacity: 0.88; }
+
+/* Navbar Dropdown */
+.navbar-dropdown {
+    position: relative;
+    display: inline-block;
+}
+.dropdown-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    padding: 0 18px;
+}
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background: #fff;
+    min-width: 210px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    z-index: 10;
+    border-radius: 7px;
+    margin-top: 4px;
+}
+.navbar-dropdown:hover .dropdown-menu,
+.navbar-dropdown:focus-within .dropdown-menu {
+    display: block;
+}
+.dropdown-menu a {
+    display: block;
+    padding: 12px 18px;
+    color: #c62828;
+    text-decoration: none;
+    font-weight: 500;
+}
+.dropdown-menu a:hover {
+    background: #f5f5f5;
+}
+
+#modalTambahAkun form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#modalTambahAkun form > div {
+    width: 100%;
+    max-width: 320px;
+}
+#modalTambahAkun input[type="text"],
+#modalTambahAkun input[type="password"],
+#modalTambahAkun select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    font-family: Montserrat, Arial, sans-serif;
+    border: 1.5px solid #c62828;
+    border-radius: 6px;
+    appearance: none;
+}
+#modalTambahAkun label {
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 500;
+}
+#modalTambahAkun .btn-aksi {
+    min-width: 120px;
+    font-size: 1em;
+}
+#modalTambahAkun .btn-aksi + .btn-aksi {
+    margin-left: 12px;
+}
+#modalTambahAkun .form-btn-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    width: 100%;
+    margin-top: 8px;
+}
+#modalTambahAkun select {
+    height: 38px;
+    line-height: 1.2;
+}

@@ -1,0 +1,565 @@
+body {
+    box-sizing: border-box;
+}
+*,
+*:before,
+*:after {
+    box-sizing: inherit;
+}
+
+.main-content {
+    max-width: 800px;
+    margin: 32px auto;
+    padding: 32px 40px;
+    background: #fff;
+    box-sizing: border-box;
+}
+.welcome {
+    margin-bottom: 24px;
+}
+.status-section {
+    margin-bottom: 32px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px #f5f5f5;
+    padding: 24px 18px;
+}
+.status-section h4 {
+    margin-top: 0;
+    margin-bottom: 18px;
+    color: #c62828;
+    font-size: 1.15em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.status-table,
+.status-table th,
+.status-table td {
+    border: 1px solid #111 !important;
+}
+
+.status-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.status-table th,
+.status-table td {
+    text-align: center !important;
+}
+.status-table th {
+    background: #ffeaea !important;
+    color: #c62828 !important;
+    font-weight: 700 !important;
+    font-size: 1.15em !important;
+}
+.status-table tr:last-child td {
+    border-bottom: none;
+}
+
+.surat-table {
+    border-collapse: collapse;
+    width: 100%;
+    background: #fff;
+    font-size: 1.08em;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px #f5f5f5;
+    margin: 32px 0 0 0;
+}
+.surat-table th,
+.surat-table td {
+    border: 1.5px solid #c62828;
+    padding: 13px 14px;
+    text-align: left;
+}
+.surat-table th {
+    background: #c62828;
+    color: #fff;
+    font-size: 1.12em;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+.surat-table td.aksi-cell,
+.status-table td.aksi-cell {
+    text-align: center !important;
+    white-space: nowrap;
+}
+.surat-table tr:nth-child(even) td {
+    background: #fff6f6;
+}
+.surat-table tr:hover td {
+    background: #ffeaea;
+}
+
+.surat-action-btn {
+    display: inline-block;
+    background: #c62828;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 16px;
+    font-size: 1em;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 0 2px;
+    transition: background 0.2s, color 0.2s;
+}
+.surat-action-btn:hover,
+.surat-action-btn:focus {
+    background: #a31515;
+    color: #fff;
+}
+.aksi-draf-group {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.surat-action-btn[style*="background:#ffcdd2"] {
+    background: #fff;
+    color: #c62828 !important;
+    border: 1.5px solid #c62828 !important;
+}
+
+.surat-search-bar {
+    margin: 24px 0 18px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.surat-search-bar input[type="text"] {
+    width: 320px;
+    padding: 10px 16px;
+    border: 2px solid #c62828;
+    border-radius: 6px;
+    font-size: 1.08em;
+    background: #fff;
+    color: #c62828;
+    font-weight: 500;
+    transition: border 0.2s;
+}
+.surat-search-bar input[type="text"]:focus {
+    border-color: #a31515;
+    outline: none;
+}
+
+.surat-pagination {
+    margin: 24px 0 0 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+}
+.page-link {
+    background: #fff;
+    border: 2px solid #c62828;
+    color: #c62828;
+    padding: 4px 14px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background 0.2s, color 0.2s, border 0.2s;
+}
+.page-link.active,
+.page-link:focus {
+    background: #c62828;
+    color: #fff;
+    border-color: #c62828;
+}
+.page-link:hover:not(.active) {
+    background: #ffeaea;
+    color: #a31515;
+}
+
+.btn-aksi {
+    display: inline-block;
+    background: #c62828;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-size: 1em;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 0 2px;
+    transition: background 0.2s, color 0.2s, border 0.2s;
+    box-shadow: 0 1px 4px #f5f5f5;
+}
+.btn-aksi:hover {
+    background: #a31515 !important;
+    color: #fff !important;
+    border-color: #a31515 !important;
+}
+.btn-aksi:focus {
+    background: #a31515;
+    color: #fff;
+}
+.btn-aksi.active-tab {
+    border: 2px solid #212121;
+    font-weight: 700;
+    box-shadow: 0 2px 8px #bdbdbd;
+    opacity: 1;
+    filter: none;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"], 
+select,
+textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #c62828;
+    border-radius: 6px;
+    font-size: 1em;
+    font-family: inherit;
+    margin-top: 6px;
+    margin-bottom: 12px;
+    background: #fff;
+    color: #212121;
+    transition: border 0.2s;
+}
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #a31515;
+    outline: none;
+}
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+.form-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.text-center {
+    text-align: center;
+}
+.text-right {
+    text-align: right;
+}
+.text-danger {
+    color: #c62828;
+}
+.text-success {
+    color: #388e3c;
+}
+.mt-2 {
+    margin-top: 12px;
+}
+.mt-3 {
+    margin-top: 18px;
+}
+.mb-2 {
+    margin-bottom: 12px;
+}
+.mb-3 {
+    margin-bottom: 18px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 18px;
+    border-radius: 16px;
+    font-size: 1em;
+    font-weight: 700;
+    border: none;
+    letter-spacing: 0.2px;
+}
+.badge-menunggu {
+    background: #ffe0b2; 
+    color: #ef6c00; 
+}
+
+.badge-selesai {
+    background: #c8e6c9; 
+    color: #2e7d32;
+}
+
+.badge-ditolak {
+    background: #ffcdd2; 
+    color: #c62828; 
+}
+
+.badge-validasi {
+    background: #fff9c4; 
+    color: #f57f17; 
+}
+
+.kop {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.3cm;
+}
+.kop-logo-col {
+    flex: 0 0 70px;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+}
+.kop-logo-col img {
+    width: 3cm;
+    height: auto;
+    margin-left: 200px;
+    padding: 0;
+    display: block;
+}
+.kop-kanan {
+    flex: 1 1 0;
+    text-align: center;
+    margin-left: 0;
+    padding: 0;
+}
+.kop .yayasan,
+.kop .title-ubhi,
+.kop .title-fst,
+.kop .alamat,
+.kop .kontak {
+    font-family: 'Bookman Old Style', Bookman, serif;
+}
+.kop .yayasan {
+    font-size: 8.5pt;
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: 0;
+}
+.kop .title-ubhi {
+    font-size: 20pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 0;
+}
+.kop .title-fst {
+    font-size: 17pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-top: 0;
+    margin-bottom: 2px;
+}
+.kop .alamat {
+    font-size: 7.5pt;
+    margin-bottom: 2px;
+    line-height: 1.2;
+    font-weight: normal;
+}
+.kop .kontak {
+    white-space: nowrap;
+    font-size: 7.5pt;
+    margin-bottom: 2px;
+    line-height: 1.2;
+    font-weight: normal;
+}
+.line {
+    border-bottom: 2.5px solid #000;
+    margin: 0.2cm 0 0.5cm 0;
+    width: 100%;
+}
+.header-custom {
+    text-align: right;
+    padding-right: 0.61cm;
+    font-family: 'Bookman Old Style', Bookman, serif;
+}
+.judul-surat {
+    text-align: center;
+    font-family: 'Bookman Old Style', Bookman, serif;
+    font-size: 11pt;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-top: 0.7cm;
+    margin-bottom: 0.2cm;
+}
+.nomor-surat {
+    text-align: center;
+    font-family: 'Bookman Old Style', Bookman, serif;
+    font-size: 11pt;
+    font-weight: normal;
+    margin-bottom: 0.7cm;
+    letter-spacing: 1px;
+}
+.nomor-isi {
+    letter-spacing: 1px;
+}
+.nomor-kosong {
+    display: inline-block;
+    border-bottom: 1px dotted #000;
+    width: 32px;
+    height: 1.2em;
+    vertical-align: bottom;
+    margin: 0 2px;
+}
+.identitas-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11pt;
+    font-family: 'Bookman Old Style', Bookman, serif;
+    margin: 0.2cm 0 0.2cm 0;
+}
+.identitas-table th, .identitas-table td {
+    border: 1px solid #222;
+    padding: 4px 8px;
+    font-weight: normal;
+}
+.identitas-table th {
+    font-weight: bold;
+    background: none;
+    color: #000;
+}
+.identitas-table td {
+    padding: 2px 4px;
+    vertical-align: top;
+}
+.identitas-table td:first-child { width: 180px; }
+.identitas-table td:nth-child(2) { width: 10px; text-align: center; }
+.identitas-table td:last-child { width: auto; }
+.signature {
+    width: 100%;
+    margin-top: 0.7cm;
+    text-align: right;
+    font-size: 11pt;
+    font-family: 'Bookman Old Style', Bookman, serif;
+}
+.signature .dekan {
+    font-weight: normal;
+}
+.signature .nama-dekan {
+    font-weight: bold;
+    font-size: 11pt;
+    font-family: 'Bookman Old Style', Bookman, serif;
+    text-decoration: underline;
+}
+.ttd {
+    height: 1.5cm;
+}
+@media print {
+    body { background: #fff !important; }
+    .main-content { box-shadow: none !important; }
+    .main-content {
+        max-width: none !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 1.5cm 2cm !important; 
+        background: #fff !important;
+    }
+    .btn-back, .footer, .navbar { display: none !important; }
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        padding: 10px 4px;
+    }
+}
+@media (max-width: 700px) {
+    .main-content {
+        padding: 0 6px 24px 6px;
+    }
+    .header-row,
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .header-date {
+        margin-top: 8px;
+    }
+    .status-section {
+        padding: 14px 4px;
+    }
+    .status-table th,
+    .status-table td {
+        padding: 7px 6px;
+        font-size: 0.98em;
+    }
+}
+
+.btn-back {
+    display: inline-block;
+    background: #e53935;
+    color: #fff !important;
+    padding: 8px 22px;
+    border-radius: 6px;
+    font-family: 'Montserrat', 'Bookman Old Style', Bookman, serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin: 18px auto 0 auto;
+    border: none;
+    transition: background 0.2s;
+    box-shadow: 0 2px 8px #eee;
+    cursor: pointer;
+}
+.btn-back:hover, .btn-back:focus {
+    background: #b71c1c;
+    color: #fff;
+    text-decoration: none;
+}
+
+.identitas-table,
+.identitas-table th,
+.identitas-table td {
+    border: none !important;
+    background: none !important;
+    color: #000 !important;
+    font-weight: normal;
+    padding: 2px 4px;
+}
+
+.mahasiswa-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11pt;
+    font-family: 'Bookman Old Style', Bookman, serif;
+    margin: 0.2cm 0 0.2cm 0;
+}
+.mahasiswa-table th, .mahasiswa-table td {
+    border: 1px solid #222;
+    padding: 6px 10px;
+    font-weight: normal;
+}
+.mahasiswa-table th {
+    background: #c62828;
+    color: #fff;
+    font-weight: normal;
+    text-align: center;
+}
+.btn {
+    display: inline-block;
+    padding: 10px 28px;
+    border-radius: 6px;
+    font-family: 'Montserrat', 'Bookman Old Style', Bookman, serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    box-shadow: 0 2px 8px #eee;
+}
+
+.btn-primary {
+    background: #e53935;
+    color: #fff !important;
+    border: 1.5px solid #e53935;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background: #b71c1c;
+    color: #fff !important;
+    text-decoration: none;
+}
+.page-break {
+    page-break-before: always;
+    break-before: page;
+}

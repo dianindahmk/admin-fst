@@ -1,0 +1,274 @@
+.hero-section {
+    width: 96%;
+    max-width: 1200px;
+    margin: 32px auto 32px auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px #c6282822;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    overflow: hidden;
+}
+.hero-img {
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+    display: block;
+    background: #fff;
+}
+@media (max-width: 900px) {
+    .hero-section {
+        min-height: 180px;
+    }
+    .hero-img {
+        height: 180px;
+    }
+}
+
+.pengumuman-header-big {
+    font-size: 1.35em;
+    font-weight: 700;
+    text-align: center;
+    background: #fff;
+    padding: 24px 0 18px 0;
+    border-bottom: 2.5px solid #c62828;
+    letter-spacing: 0.5px;
+}
+.pengumuman-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin: 28px 0 18px 0;
+}
+.pengumuman-search {
+    flex: 1 1 220px;
+    max-width: 320px;
+    padding: 8px 14px;
+    border: 1.5px solid #c62828;
+    border-radius: 7px;
+    font-size: 1em;
+}
+.pengumuman-filter {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border: 1.5px solid #c62828;
+    border-radius: 7px;
+    font-size: 1em;
+    background: #fff;
+    color: #c62828;
+    font-weight: 600;
+}
+.pengumuman-list-section {
+    margin: 0 auto 0 auto;
+    max-width: 700px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px #c6282822;
+    padding: 32px 28px 28px 28px;
+}
+.pengumuman-list-title {
+    font-size: 1.12em;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #c62828;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.pengumuman-list-divider {
+    border: none;
+    border-top: 2px solid #444;
+    margin: 0 0 24px 0;
+}
+.pengumuman-list {
+    margin: 32px 0 0 0;
+    padding: 0;
+}
+.pengumuman-item {
+    margin-bottom: 36px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e0e0e0;
+}
+.pengumuman-title {
+    font-weight: 700;
+    font-size: 1.18em;
+    color: #222;
+    margin-bottom: 4px;
+    display: block;
+}
+.pengumuman-date {
+    color: #e57373;
+    font-size: 1em;
+    margin-bottom: 6px;
+    display: block;
+    font-weight: 600;
+}
+.pengumuman-tanggal {
+    color: #c62828;
+    font-size: 1em;
+    font-weight: 600;
+    margin-bottom: 2px;
+    display: block;
+}
+.pengumuman-judul {
+    font-weight: 700;
+    font-size: 1.08em;
+    color: #222;
+    margin-bottom: 2px;
+    display: block;
+}
+.pengumuman-summary {
+    margin: 8px 0 8px 0;
+    color: #444;
+    font-size: 1em;
+}
+.btn-baca {
+    display: inline-block;
+    background: none;
+    color: #1976d2;
+    border: none;
+    font-weight: 700;
+    font-size: 1em;
+    text-decoration: underline;
+    padding: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    transition: color 0.15s;
+}
+.btn-baca:hover {
+    color: #0d47a1;
+}
+.pengumuman-header {
+    font-size: 1.18em;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.pengumuman-divider {
+    border: none;
+    border-top: 2px solid #444;
+    margin: 0 0 24px 0;
+}
+.btn-lihat-semua {
+    display: inline-block;
+    margin-top: 12px;
+    background: #c62828;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 1em;
+    padding: 10px 28px;
+    text-decoration: none;
+    transition: background 0.15s;
+}
+.btn-lihat-semua:hover {
+    background: #b71c1c;
+}
+
+.pagination {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 18px;
+}
+.pagination a, .pagination span {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1.5px solid #c62828;
+    color: #c62828;
+    background: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1em;
+    transition: background 0.15s, color 0.15s;
+}
+.pagination .active, .pagination a.active {
+    background: #c62828;
+    color: #fff;
+    border-color: #c62828;
+    pointer-events: none;
+}
+.pagination a:hover {
+    background: #c62828;
+    color: #fff;
+}
+
+.detail-container {
+    max-width: 700px;
+    margin: 40px auto 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px #c6282822;
+    padding: 32px 28px 28px 28px;
+    font-family: "Montserrat", Arial, sans-serif;
+}
+.detail-title {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #c62828;
+    margin-bottom: 18px;
+    text-align: center;
+}
+.detail-meta {
+    font-size: 1.08em;
+    margin-bottom: 18px;
+}
+.detail-meta span {
+    display: block;
+    margin-bottom: 6px;
+}
+.detail-section-title {
+    font-weight: 700;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    font-size: 1.08em;
+}
+.detail-isi {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 18px 16px;
+    font-size: 1.08em;
+    white-space: pre-line;
+}
+.btn-back {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 10px 28px;
+    font-size: 1.08em;
+    border: 2px solid #c62828;
+    background: #fff;
+    color: #c62828;
+    border-radius: 8px;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+.btn-back:hover {
+    background: #c62828;
+    color: #fff;
+}
+@media (max-width: 700px) {
+    .pengumuman-list-section { padding: 16px 6px; }
+}
+@media (max-width: 600px) {
+    .detail-container {
+        padding: 16px 8px;
+    }
+    .detail-title {
+        font-size: 1.1em;
+    }
+    .btn-back {
+        font-size: 1em;
+        padding: 8px 16px;
+    }
+}
