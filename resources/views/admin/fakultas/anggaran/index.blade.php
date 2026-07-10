@@ -79,7 +79,7 @@
                 <button type="submit" class="btn-aksi" style="background:#1976d2;color:#fff;">🔍 Cari</button>
                 <a href="{{ route('admin.fakultas.anggaran') }}" class="btn-aksi"
                     style="background:#eee;color:#c62828;">↻ Reset</a>
-                <a href="{{ route('admin.fakultas.anggaran.export', request()->all()) }}" class="btn-aksi"
+                <a href="{{ route('admin.fakultas.anggaran', request()->all()) }}" class="btn-aksi"
                     style="background:#388e3c;color:#fff;">⬇ Export Excel</a>
             </form>
         </div>

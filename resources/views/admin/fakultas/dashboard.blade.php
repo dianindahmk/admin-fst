@@ -97,7 +97,7 @@
                             <span class="badge" style="background:#e3f2fd;color:#1976d2;">Diajukan</span>
                         </td>
                         <td>
-                            <a href="{{ route('admin.fakultas.surat.inputNomor', $surat['id']) }}" class="btn-aksi">Lihat Detail</a>
+                            <a href="{{ route('admin.fakultas.surat.input_nomor', $surat['id']) }}" class="btn-aksi">Lihat Detail</a>
                         </td>
                     </tr>
                     @endif

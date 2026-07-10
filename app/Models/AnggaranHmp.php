@@ -6,7 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class AnggaranHmp extends Model
 {
-    protected $fillable = ['hmp_id', 'masa_bakti_id', 'limit_dana'];
+    protected $table = 'anggaran_hmps';
+
+    protected $fillable = [
+        'hmp',
+        'masa_bakti',
+        'limit_dana',
+    ];
+
+    protected $casts = [
+        'limit_dana' => 'integer',
+    ];
 
     public function hmp()
     {

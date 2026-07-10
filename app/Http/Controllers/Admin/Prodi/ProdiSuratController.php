@@ -2,51 +2,91 @@
 
 namespace App\Http\Controllers\Admin\Prodi;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Surat;
-use App\Models\Proker;
-use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\View;
 
 class ProdiSuratController extends Controller
 {
     public function index()
     {
         $user = auth()->user();
+        $prodiId = $user->prodi_id;
 
-        $surat = Surat::whereHas('user', function($q) use ($user) {
-                $q->where('prodi_id', $user->prodi_id);
+        $surats = Surat::with('user')
+            ->whereHas('user', function ($q) use ($prodiId) {
+                $q->where('prodi_id', $prodiId);
             })
-            ->whereIn('status', ['diajukan', 'divalidasi_prodi', 'ditolak'])
             ->orderByDesc('created_at')
             ->get();
 
-        $namaProdi = $user->prodi->nama_prodi ?? '-';
-
-        return view('admin.prodi.surat.index', compact('surat', 'namaProdi'));
+        return view('admin.prodi.surat.index', compact('surats'));
     }
 
     public function show($id)
     {
         $surat = Surat::findOrFail($id);
-        $dataPengajuan = is_array($surat->data_pengajuan)
-            ? $surat->data_pengajuan
-            : json_decode($surat->data_pengajuan, true) ?? [];
 
-        return $this->renderSuratTemplate($surat, $dataPengajuan);
+        $dataPengajuan = $surat->data_pengajuan ?? [];
+
+        $raw = $surat->jenis_surat ?? '';
+        $key = strtolower(trim($raw));
+        $key = str_replace([' ', '-'], '_', $key);
+
+        $templateMap = [
+            'aktif_kuliah'         => 'admin.prodi.surat.template_aktif_kuliah',
+            'observasi_penelitian' => 'admin.prodi.surat.template_observasi_penelitian',
+            'observasi_magang'     => 'admin.prodi.surat.template_observasi_magang',
+            'permohonan_magang'    => 'admin.prodi.surat.template_permohonan_magang',
+            'survey_penelitian'    => 'admin.prodi.surat.template_survey_penelitian',
+        ];
+
+        $view = $templateMap[$key] ?? 'admin.prodi.surat.template_default';
+
+        return view($view, compact('surat', 'dataPengajuan'));
     }
 
-    public function preview($id)
+    public function preview($id, Request $request)
     {
         $surat = Surat::findOrFail($id);
         $dataPengajuan = is_array($surat->data_pengajuan)
             ? $surat->data_pengajuan
             : json_decode($surat->data_pengajuan, true) ?? [];
 
-        return $this->renderSuratTemplate($surat, $dataPengajuan);
+        // gunakan param 'jenis' jika diberikan, kalau tidak pakai nilai di model
+        $rawJenis = $request->query('jenis') ?? $surat->jenis_surat ?? '';
+        $key = strtolower(trim($rawJenis));
+        $key = str_replace([' ', '-'], '_', $key);
+
+        $templateMap = [
+            'aktif_kuliah'         => 'admin.prodi.surat.template_aktif_kuliah',
+            'observasi_penelitian' => 'admin.prodi.surat.template_observasi_penelitian',
+            'observasi_magang'     => 'admin.prodi.surat.template_observasi_magang',
+            'permohonan_magang'    => 'admin.prodi.surat.template_permohonan_magang',
+            'survey_penelitian'    => 'admin.prodi.surat.template_survey_penelitian',
+        ];
+
+        $template = $templateMap[$key] ?? 'admin.prodi.surat.template_default';
+
+        // debug kecil jika view tidak ditemukan
+        if (! View::exists($template)) {
+            // sementara kembalikan info agar mudah debug; setelah yakin hapus/ubah ke fallback
+            abort(500, "Template view not found: {$template} (jenis: {$rawJenis}, key: {$key})");
+        }
+
+        return view($template, [
+            'surat' => $surat,
+            'dataPengajuan' => $dataPengajuan,
+        ]);
     }
 
     private function renderSuratTemplate($surat, $dataPengajuan)
     {
+        $raw = $surat->jenis_surat ?? '';
+        $key = strtolower(trim($raw));
+        $key = str_replace([' ', '-'], '_', $key);
+
         $templateMap = [
             'aktif_kuliah'         => 'admin.prodi.surat.template_aktif_kuliah',
             'observasi_magang'     => 'admin.prodi.surat.template_observasi_magang',
@@ -55,7 +95,7 @@ class ProdiSuratController extends Controller
             'survey_penelitian'    => 'admin.prodi.surat.template_survey_penelitian',
         ];
 
-        $template = $templateMap[$surat->jenis_surat] ?? 'admin.prodi.surat.template_default';
+        $template = $templateMap[$key] ?? 'admin.prodi.surat.template_default';
 
         return view($template, [
             'surat' => $surat,

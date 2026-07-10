@@ -12,7 +12,7 @@
     <div class="navbar">
         <span class="brand">ADMIFAST</span>
         <nav class="navbar-nav">
-            <a href="{{ route('dashboard.adminprodi') }}" class="navbar-link active">Dashboard</a>
+            <a href="{{ route('adminprodi.dashboard') }}" class="navbar-link active">Dashboard</a>
             <a href="{{ route('adminprodi.surat.index') }}" class="navbar-link">Validasi Surat Mahasiswa</a>
             <div class="navbar-profile-wrapper">
                 <button class="navbar-profile" id="userDropdownBtn" title="Profil">

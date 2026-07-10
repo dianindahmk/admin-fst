@@ -10,6 +10,7 @@ class Proker extends Model
 
     protected $fillable = [
         'user_id',
+        'masa_bakti_id',
         'nama_proker',
         'deskripsi',
         'target_capaian',

@@ -5,10 +5,8 @@ namespace App\Http\Controllers\Hmp;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Proker;
-use App\Models\AnggaranHmp;
 use App\Models\MasaBakti;
-use App\Models\PengajuanKegiatan;
-use Illuminate\Support\Facades\Auth;
+use App\Models\AnggaranHmp; // <- perbaiki import
 
 class ProkerController extends Controller
 {
@@ -25,8 +23,10 @@ class ProkerController extends Controller
         $masaBaktiAktif = MasaBakti::where('hmp_id', $user->id)->where('status', 'aktif')->first();
         $masaBaktiId = $masaBaktiAktif ? $masaBaktiAktif->id : null;
 
-        $limitLembaga = AnggaranHmp::where('hmp_id', $user->id)
-            ->where('masa_bakti_id', $masaBaktiId)
+        // gunakan kolom string 'hmp' dan 'masa_bakti' di anggaran_hmps
+        $masaBaktiLabel = $masaBaktiAktif ? ($masaBaktiAktif->tahun_mulai . ' - ' . $masaBaktiAktif->tahun_selesai) : null;
+        $limitLembaga = AnggaranHmp::where('hmp', $user->name)
+            ->where('masa_bakti', $masaBaktiLabel)
             ->value('limit_dana') ?? 0;
 
         $totalTerpakai = Proker::where('user_id', $user->id)
@@ -41,52 +41,46 @@ class ProkerController extends Controller
 
     public function store(Request $request)
     {
-        $user = auth()->user();
-        $masaBaktiAktif = MasaBakti::where('hmp_id', $user->id)->where('status', 'aktif')->first();
-        $masaBaktiId = $masaBaktiAktif ? $masaBaktiAktif->id : null;
-
-        $limitLembaga = AnggaranHmp::where('hmp_id', $user->id)
-            ->where('masa_bakti_id', $masaBaktiId)
-            ->value('limit_dana') ?? 0;
-
-        $totalTerpakai = Proker::where('user_id', $user->id)
-            ->where('masa_bakti_id', $masaBaktiId)
-            ->where('status', 'disetujui')
-            ->sum('jumlah_lembaga');
-
-        $sisa = $limitLembaga - $totalTerpakai;
-
-        $request->validate([
-            'nama_proker' => 'required',
-            'deskripsi' => 'required',
-            'target_capaian' => 'required',
-            'tanggal_mulai' => 'required|date',
-            'tanggal_selesai' => 'required|date',
-            'sumber_dana' => 'required',
-            'jumlah_lembaga' => 'nullable|numeric|min:0',
+        $data = $request->validate([
+            'nama_proker'      => 'required|string',
+            'deskripsi'        => 'required|string',
+            'target_capaian'   => 'required|string',
+            'tanggal_mulai'    => 'required|date',
+            'tanggal_selesai'  => 'required|date|after_or_equal:tanggal_mulai',
+            'sumber_dana'      => 'required|in:mandiri,lembaga',
+            'jumlah_mandiri'   => 'nullable|integer|min:0',
+            'jumlah_lembaga'   => 'nullable|integer|min:0',
+            'aksi'             => 'required|in:diajukan,draf',
         ]);
 
-        if (($request->jumlah_lembaga ?? 0) > $sisa) {
-            return back()->withInput()->withErrors([
-                'jumlah_lembaga' => 'Nominal melebihi sisa limit dana lembaga (Rp ' . number_format($sisa,0,',','.') . ')'
-            ]);
+        // tentukan nilai jumlah berdasarkan sumber_dana
+        if ($data['sumber_dana'] === 'mandiri') {
+            $data['jumlah_lembaga'] = 0;
+            $data['jumlah_mandiri'] = $data['jumlah_mandiri'] ?? 0;
+        } else {
+            $data['jumlah_mandiri'] = 0;
+            $data['jumlah_lembaga'] = $data['jumlah_lembaga'] ?? 0;
         }
 
+        // masa bakti aktif (opsional, jika tabel ada)
+        $masaAktif = MasaBakti::where('status', 'aktif')->where('hmp_id', auth()->id())->first();
+        $masaBaktiId = $masaAktif?->id;
+
         $proker = new Proker();
-        $proker->user_id = $user->id;
-        $proker->nama_proker = $request->nama_proker;
-        $proker->deskripsi = $request->deskripsi;
-        $proker->target_capaian = $request->target_capaian;
-        $proker->tanggal_mulai = $request->tanggal_mulai;
-        $proker->tanggal_selesai = $request->tanggal_selesai;
-        $proker->sumber_dana = $request->sumber_dana;
-        $proker->jumlah_mandiri = $request->jumlah_mandiri ?? 0;
-        $proker->jumlah_lembaga = $request->jumlah_lembaga ?? 0;
-        $proker->status = $request->aksi === 'draf' ? 'draf' : 'diajukan';
-        $proker->masa_bakti_id = $masaBaktiId;
+        $proker->user_id         = auth()->id();
+        $proker->masa_bakti_id   = $masaBaktiId;              // sesuaikan jika kolom tidak ada
+        $proker->nama_proker     = $data['nama_proker'];
+        $proker->deskripsi       = $data['deskripsi'];
+        $proker->target_capaian  = $data['target_capaian'];
+        $proker->tanggal_mulai   = $data['tanggal_mulai'];
+        $proker->tanggal_selesai = $data['tanggal_selesai'];
+        $proker->sumber_dana     = $data['sumber_dana'];
+        $proker->jumlah_mandiri  = $data['jumlah_mandiri'];
+        $proker->jumlah_lembaga  = $data['jumlah_lembaga'];
+        $proker->status          = $data['aksi'] === 'diajukan' ? 'diajukan' : 'draf';
         $proker->save();
 
-        return redirect()->route('hmp.proker.index')->with('success', 'Proker berhasil ditambahkan!');
+        return redirect()->route('hmp.proker.index')->with('status', 'Proker tersimpan.');
     }
 
     public function show($id)
@@ -118,8 +112,9 @@ class ProkerController extends Controller
     {
         $proker = Proker::findOrFail($id);
 
-        $limitLembaga = AnggaranHmp::where('hmp_id', $proker->user_id)
-            ->where('masa_bakti_id', $proker->masa_bakti_id)
+        $masaBaktiLabel = $proker->masaBakti ? ($proker->masaBakti->tahun_mulai . ' - ' . $proker->masaBakti->tahun_selesai) : null;
+        $limitLembaga = \App\Models\AnggaranHmp::where('hmp', $proker->user->name)
+            ->where('masa_bakti', $masaBaktiLabel)
             ->value('limit_dana') ?? 0;
 
         $totalTerpakai = Proker::where('user_id', $proker->user_id)
@@ -137,8 +132,9 @@ class ProkerController extends Controller
     {
         $proker = Proker::findOrFail($id);
 
-        $limitLembaga = AnggaranHmp::where('hmp_id', $proker->user_id)
-            ->where('masa_bakti_id', $proker->masa_bakti_id)
+        $masaBaktiLabel = $proker->masaBakti ? ($proker->masaBakti->tahun_mulai . ' - ' . $proker->masaBakti->tahun_selesai) : null;
+        $limitLembaga = \App\Models\AnggaranHmp::where('hmp', $proker->user->name)
+            ->where('masa_bakti', $masaBaktiLabel)
             ->value('limit_dana') ?? 0;
 
         $totalTerpakai = Proker::where('user_id', $proker->user_id)

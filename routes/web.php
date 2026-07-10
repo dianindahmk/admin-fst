@@ -160,7 +160,7 @@ Route::middleware(['auth', 'role:admin_prodi'])->prefix('admin/prodi')->group(fu
     Route::get('/surat/{id}', [ProdiSuratController::class, 'show'])->name('adminprodi.surat.show');
     Route::post('/surat/{id}/validasi', [ProdiSuratController::class, 'validasi'])->name('adminprodi.surat.validasi');
     Route::post('/surat/{id}/tolak', [ProdiSuratController::class, 'tolak'])->name('adminprodi.surat.tolak');
-    Route::get('/surat/preview/{id}', [SuratController::class, 'preview'])->name('adminprodi.surat.preview');
+    Route::get('/surat/preview/{id}', [ProdiSuratController::class, 'preview'])->name('adminprodi.surat.preview');
     Route::get('/surat/template-observasi-magang', function () {
         return view('admin.prodi.surat.template_observasi_magang');
     })->name('admin.prodi.surat.template_observasi_magang');

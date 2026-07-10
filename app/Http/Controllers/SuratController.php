@@ -74,37 +74,22 @@ class SuratController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'jenis_surat' => 'required',
+        $validated = $request->validate([
+            'jenis_surat' => 'required|string',
+            'prodi_id' => 'required|exists:prodis,id',
             'data_pengajuan' => 'required|array',
-            'foto' => 'nullable|image|max:2048',
+            'submit_type' => 'required|in:submit,draft',
         ]);
 
-        $fotoPath = null;
-        if ($request->hasFile('foto')) {
-            $fotoPath = $request->file('foto')->store('fotos', 'public');
-        }
+        $surat = new Surat();
+        $surat->user_id = auth()->id();
+        $surat->prodi_id = $validated['prodi_id'];
+        $surat->jenis_surat = $validated['jenis_surat'];
+        $surat->data_pengajuan = $validated['data_pengajuan']; // jangan diubah key-nya
+        $surat->status = $validated['submit_type'] === 'submit' ? 'diajukan' : 'draft';
+        $surat->save();
 
-        Surat::create([
-            'user_id' => Auth::id(),
-            'jenis_surat' => $request->jenis_surat,
-            'data_pengajuan' => json_encode($request->data_pengajuan),
-            'foto' => $fotoPath,
-            'status' => $request->submit_type === 'draft' ? 'draf' : 'diajukan',
-            'tanggal_ajuan' => now(),
-        ]);
-
-        $role = Auth::user()->role;
-        if ($role == 'mahasiswa') {
-            $route = 'mahasiswa.surat.index';
-        } elseif ($role == 'admin_prodi') {
-            $route = 'adminprodi.surat.index';
-        } elseif ($role == 'admin_fakultas') {
-            $route = 'adminfakultas.surat.index';
-        } else {
-            $route = '/';
-        }
-        return redirect()->route($route)->with('success', 'Surat berhasil disimpan.');
+        return redirect()->route('mahasiswa.surat.index');
     }
 
     public function update(Request $request, $id)

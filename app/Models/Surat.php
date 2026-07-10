@@ -21,7 +21,7 @@ class Surat extends Model
     ];
 
     protected $casts = [
-        'data_pengajuan' => 'array', 
+        'data_pengajuan' => 'array',
     ];
 
     public function user() {

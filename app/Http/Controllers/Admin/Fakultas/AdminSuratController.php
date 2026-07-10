@@ -30,9 +30,21 @@ class AdminSuratController extends Controller
 
     public function inputNomor($id)
     {
-        $surat = Surat::with(['user.prodi'])->findOrFail($id);
-        $suratSiapNomor = Surat::where('status', 'divalidasi_prodi')->get();
-        return view('admin.fakultas.surat.input_nomor', compact('surat', 'suratSiapNomor'));
+        $surat = Surat::with('user.prodi')->findOrFail($id);
+        // jika belum di-cast di model:
+        if (is_string($surat->data_pengajuan)) {
+            $surat->data_pengajuan = json_decode($surat->data_pengajuan, true) ?? [];
+        }
+
+        $jenisSuratList = [
+            'observasi_magang' => 'Observasi Awal Magang',
+            'observasi_penelitian' => 'Observasi Awal Penelitian',
+            'permohonan_magang' => 'Permohonan Magang / Praktik Industri',
+            'aktif_kuliah' => 'Surat Keterangan Aktif Kuliah',
+            'survey_penelitian' => 'Permohonan Survey Penelitian',
+        ];
+
+        return view('admin.fakultas.surat.input_nomor', compact('surat', 'jenisSuratList'));
     }
 
     public function preview($id)

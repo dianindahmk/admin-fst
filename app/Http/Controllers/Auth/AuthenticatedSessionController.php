@@ -39,7 +39,7 @@ class AuthenticatedSessionController extends Controller
 
         return match (Auth::user()->role) {
             'admin_fakultas' => redirect()->route('admin.fakultas.dashboard'),
-            'admin_prodi'    => redirect()->route('dashboard.adminprodi'),
+            'admin_prodi'    => redirect()->route('adminprodi.dashboard'),
             'hmp'            => redirect()->route('dashboard.hmp'),
             'mahasiswa'      => redirect()->route('dashboard'),
             default          => redirect('/'),

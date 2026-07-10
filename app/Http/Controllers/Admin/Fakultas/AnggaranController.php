@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin\Fakultas;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\AnggaranHmp;
+use App\Models\AnggaranHmp; // <- perbaiki import
 use App\Models\Proker;
 use App\Exports\AnggaranExport;
 use Maatwebsite\Excel\Facades\Excel;
@@ -18,7 +18,7 @@ class AnggaranController extends Controller
 
         $listHmp = \App\Models\User::where('role', 'hmp')->pluck('name');
 
-        $listMasaBakti = \App\Models\MasaBakti::selectRaw("CONCAT(tahun_mulai, '/', tahun_selesai) as label, id")
+        $listMasaBakti = \App\Models\MasaBakti::selectRaw("CONCAT(tahun_mulai, ' - ', tahun_selesai) as label, id")
             ->pluck('label', 'id');
 
         $statistikHmp = [];
@@ -65,21 +65,18 @@ class AnggaranController extends Controller
 
     public function update(Request $request)
     {
-        $request->validate([
-            'hmp' => 'required',
-            'masa_bakti' => 'required',
-            'limit_dana' => 'required|numeric|min:0',
+        $data = $request->validate([
+            'hmp' => 'required|string',
+            'masa_bakti' => 'required|string', // pastikan format label konsisten, mis. "2024 - 2025"
+            'limit_dana' => 'required|integer|min:0',
         ]);
 
-        $anggaran = AnggaranHmp::where('hmp', $request->hmp)
-            ->where('masa_bakti', $request->masa_bakti)
-            ->first();
+        AnggaranHmp::updateOrCreate(
+            ['hmp' => $data['hmp'], 'masa_bakti' => $data['masa_bakti']],
+            ['limit_dana' => $data['limit_dana']]
+        );
 
-        if ($anggaran) {
-            $anggaran->update(['limit_dana' => $request->limit_dana]);
-        }
-
-        return redirect()->back()->with('success', 'Limit dana berhasil diupdate!');
+        return redirect()->route('admin.fakultas.anggaran')->with('status', 'Limit dana tersimpan.');
     }
 
     public function export(Request $request)
